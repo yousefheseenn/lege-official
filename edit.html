@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>تعديل صفحة ليجي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#05040a;--paper:#f6f1ea;--muted:#a49cb8;--amber:#f6c56b;--magenta:#e0479e;--violet:#8b5cf6;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+  radial-gradient(120% 90% at 100% 0%,rgba(139,92,246,.22),transparent 55%),
+  radial-gradient(110% 80% at 0% 100%,rgba(224,71,158,.18),transparent 55%),
+  var(--ink);
+  color:var(--paper);font-family:"Cairo",system-ui,sans-serif;line-height:1.65;padding:18px}
+.wrap{max-width:820px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:12px;margin:6px 0 22px}
+.logo{font-family:"Reem Kufi";font-weight:700;letter-spacing:.22em;font-size:14px;
+  background:linear-gradient(100deg,#fff,#f6c56b 45%,#e0479e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.back{margin-inline-start:auto;font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.25)}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;backdrop-filter:blur(10px)}
+h1{font-family:"Reem Kufi";font-size:22px;margin:0 0 4px}
+h2{font-family:"Reem Kufi";font-size:16px;margin:0 0 12px;color:#efe7ff}
+p.sub{margin:0;color:var(--muted);font-size:13px}
+label{display:block;font-size:12px;color:#cdc5dd;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.35);color:var(--paper);font-family:inherit;font-size:14px}
+textarea{min-height:92px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(246,197,107,.65);box-shadow:0 0 0 3px rgba(246,197,107,.12)}
+.row{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--paper);padding:11px 16px;font-weight:600;font-size:14px}
+button:hover{background:rgba(255,255,255,.12)}
+button.primary{background:linear-gradient(100deg,#ffe6b0,#f6c56b 40%,#e0479e 120%);color:#1a0f24;border:0}
+button.danger{color:#ffc9d6;border-color:rgba(255,80,120,.35)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.msg{font-size:13px;color:#ffd9a8;min-height:20px}
+.msg.ok{color:#9ef0c2}
+.item{border:1px dashed rgba(255,255,255,.16);border-radius:16px;padding:14px;margin-bottom:12px}
+.item-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.item-head .t{font-size:13px;color:#e8dfff;font-weight:700}
+.item-head .tools{margin-inline-start:auto;display:flex;gap:6px}
+.item-head .tools button{padding:6px 10px;font-size:12px;border-radius:10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:#cdc5dd;margin-top:10px}
+.chk input{width:auto}
+.hidden{display:none!important}
+.thumb-prev{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line);margin-top:8px}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo">LEGE · ليجي</span>
+    <a class="back" href="./">شوف الصفحة ↗</a>
+  </header>
+
+  <section class="card" id="loginCard">
+    <h1 id="loginTitle">تعديل الصفحة</h1>
+    <p class="sub" id="loginSub">اكتب الباسورد بتاعك عشان تعدّل.</p>
+
+    <div id="setupBox" class="hidden">
+      <label>كود التجهيز (أول مرة بس)</label>
+      <input id="setupCode" type="text" inputmode="latin" autocomplete="off" placeholder="الكود اللي جالك">
+    </div>
+
+    <label>الباسورد</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <div id="pass2Box" class="hidden">
+      <label>الباسورد تاني</label>
+      <input id="pass2" type="password" autocomplete="new-password">
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="loginBtn">دخول</button>
+      <span class="msg" id="loginMsg"></span>
+    </div>
+    <p class="note" id="loginNote"></p>
+  </section>
+
+  <form id="editor" class="hidden" autocomplete="off">
+    <section class="card">
+      <h2>الهوية</h2>
+      <div class="row two">
+        <div><label>الاسم بالعربي</label><input data-k="name_ar"></div>
+        <div><label>الاسم بالإنجليزي</label><input data-k="name_en"></div>
+      </div>
+      <label>سطر تحت الاسم (منتج · رابر · جيزة)</label><input data-k="tagline">
+      <label>جملة الترحيب</label><input data-k="lede">
+      <label>سطر الألبوم في الأول</label><input data-k="ep_note">
+      <label>نبذة بالعربي</label><textarea data-k="bio_ar"></textarea>
+      <label>نبذة بالإنجليزي</label><textarea data-k="bio_en" dir="ltr"></textarea>
+      <div class="row two">
+        <div><label>عنوان الألبوم</label><input data-k="album_title"></div>
+        <div><label>سطر الألبوم</label><input data-k="album_line"></div>
+      </div>
+      <label>كلمات تحت «مين ليجي» (كل واحدة في سطر)</label><textarea data-k="facts"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>اللينكات</h2>
+      <div id="linksHost"></div>
+      <button type="button" id="addLink">+ ضيف لينك</button>
+      <p class="note">لو اللينك فاضي أو معلّم «قريب» هيظهر على الصفحة بعلامة «قريب» و مش هيتفتح.</p>
+    </section>
+
+    <section class="card">
+      <h2>التراكات</h2>
+      <div id="tracksHost"></div>
+      <button type="button" id="addTrack">+ ضيف تراك</button>
+    </section>
+
+    <section class="card">
+      <h2>الصور</h2>
+      <label>غلاف الألبوم (الصورة الكبيرة اللي في الأول)</label>
+      <input id="coverFile" type="file" accept="image/*">
+      <img id="coverPrev" class="thumb-prev hidden" alt="">
+      <p class="note">أي صورة بتترفع بتتصغّر لوحدها و تتحفظ على السيرفر.</p>
+    </section>
+
+    <section class="card">
+      <h2>ترتيب الأقسام</h2>
+      <div id="sectionsHost"></div>
+      <p class="note">طلّع/نزّل القسم أو شيله من الصفحة.</p>
+    </section>
+
+    <section class="card">
+      <div class="actions">
+        <button class="primary" id="saveBtn" type="submit">احفظ التغييرات</button>
+        <button type="button" id="previewBtn">شوف الصفحة ↗</button>
+        <span class="msg" id="saveMsg"></span>
+      </div>
+      <p class="note">التغيير بيتحفظ على السيرفر و يظهر لكل الناس فورًا.</p>
+    </section>
+  </form>
+</div>
+<script src="content.js"></script>
+<script src="edit.js"></script>
+</body>
+</html>
