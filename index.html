@@ -3,146 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ليجي | LEGE — منتج و رابر مصري</title>
-<meta name="description" content="ليجي — منتج و رابر مصري من جيزة. EP «ستاره | SETARA»: ديڤا، بضاعه، كاش، دراما. اسمع على يوتيوب و أنغامي.">
+<title>LEGE | ليجي</title>
+<meta name="description" content="كل منصات ليجي في مكان واحد — YouTube، أنغامي، Spotify، Apple Music.">
 <link rel="canonical" href="https://yousefheseenn.github.io/lege-official/">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LEGE | ليجي">
-<meta property="og:title" content="ليجي | LEGE — منتج و رابر مصري">
-<meta property="og:description" content="EP «ستاره | SETARA» — ديڤا، بضاعه، كاش، دراما. اسمع على يوتيوب و أنغامي.">
+<meta property="og:title" content="LEGE | ليجي">
+<meta property="og:description" content="كل منصات ليجي في مكان واحد — YouTube، أنغامي، Spotify، Apple Music.">
 <meta property="og:url" content="https://yousefheseenn.github.io/lege-official/">
 <meta property="og:image" content="https://yousefheseenn.github.io/lege-official/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ليجي — LEGE">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ليجي | LEGE">
-<meta name="twitter:description" content="EP «ستاره | SETARA» — ديڤا، بضاعه، كاش، دراما.">
+<meta name="twitter:title" content="LEGE | ليجي">
+<meta name="twitter:description" content="كل منصات ليجي في مكان واحد.">
 <meta name="twitter:image" content="https://yousefheseenn.github.io/lege-official/og.jpg">
 
 <link rel="icon" href="img/setara-420.webp" type="image/webp">
 <link rel="apple-touch-icon" href="img/setara-420.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/setara.webp">
-<link rel="stylesheet" href="style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#0b0b0b;
+  --muted:#8a8a8a;
+  --faint:#b6b6b6;
+  --line:#ececec;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--ink);color:#fff}
+
+.page{
+  max-width:580px;margin:0 auto;
+  padding:clamp(56px,13vh,124px) 26px 40px;
+}
+
+/* ---- name ---- */
+.masthead{padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.wordmark{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.wm-en{
+  font-size:clamp(34px,8.6vw,46px);font-weight:600;line-height:.92;
+  letter-spacing:.2em;margin-inline-end:-.2em;text-transform:uppercase;
+}
+.wm-ar{
+  font-family:"IBM Plex Sans Arabic",sans-serif;
+  font-size:14px;font-weight:400;color:var(--muted);line-height:1;
+}
+
+/* ---- label ---- */
+.eyebrow{
+  margin:38px 0 2px;font-size:12px;font-weight:500;color:#a0a0a0;
+  font-family:"IBM Plex Sans Arabic",sans-serif;
+}
+
+/* ---- rows ---- */
+.links{display:block}
+.row{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding:23px 2px;border-bottom:1px solid var(--line);
+  color:inherit;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.row::after{
+  content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:right center;
+  transition:transform .5s var(--ease);
+}
+.row-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.row-name{
+  font-size:20px;font-weight:500;line-height:1.15;letter-spacing:-.012em;
+  transition:color .3s var(--ease);
+}
+.row-sub{
+  font-family:"IBM Plex Sans Arabic",sans-serif;
+  font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.35;
+}
+.row-end{
+  flex:0 0 auto;color:#d2d2d2;
+  transition:color .3s var(--ease),transform .4s var(--ease);
+}
+.row-end svg{display:block;width:15px;height:15px;transform:scaleX(-1)}
+
+@media (hover:hover){
+  .row:hover::after,.row:focus-visible::after{transform:scaleX(1)}
+  .row:hover .row-end,.row:focus-visible .row-end{color:var(--ink);transform:translate(-4px,-2px)}
+  .row:hover .row-name{color:#000}
+}
+.row:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.row:active{opacity:.72}
+
+/* soon */
+.row.is-soon{cursor:default;border-bottom-color:#f1f1f1}
+.row.is-soon::after{display:none}
+.row.is-soon .row-name{color:#bcbcbc}
+.row.is-soon .row-sub{color:#c6c6c6}
+.row.is-soon:active{opacity:1}
+.tag-soon{
+  flex:0 0 auto;font-family:"IBM Plex Sans Arabic",sans-serif;
+  font-size:10.5px;color:#a2a2a2;border:1px solid #e8e8e8;border-radius:999px;
+  padding:4px 10px;line-height:1.5;
+}
+
+/* ---- foot ---- */
+.foot{
+  margin-top:52px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  font-size:11px;color:#b8b8b8;letter-spacing:.03em;
+}
+.foot a{
+  color:#c2c2c2;text-decoration:none;padding-bottom:1px;
+  border-bottom:1px solid transparent;transition:color .25s var(--ease),border-color .25s var(--ease);
+}
+.foot a:hover,.foot a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---- entrance ---- */
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.masthead,.eyebrow,.row,.foot{animation:rise .72s var(--ease) both}
+.masthead{animation-delay:.04s}
+.eyebrow{animation-delay:.12s}
+.row:nth-of-type(1){animation-delay:.18s}
+.row:nth-of-type(2){animation-delay:.24s}
+.row:nth-of-type(3){animation-delay:.30s}
+.row:nth-of-type(4){animation-delay:.36s}
+.row:nth-of-type(5){animation-delay:.42s}
+.row:nth-of-type(6){animation-delay:.48s}
+.row:nth-of-type(7){animation-delay:.54s}
+.row:nth-of-type(8){animation-delay:.60s}
+.foot{animation-delay:.52s}
+.links.settled .row{animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+@media (max-width:420px){
+  .page{padding:clamp(46px,10vh,72px) 20px 34px}
+  .row{padding:21px 2px}
+  .row-name{font-size:19px}
+  .row-sub{font-size:12px}
+}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#top">
-    <span class="brand-en">LEGE</span>
-    <span class="brand-ar">ليجي</span>
-  </a>
-  <nav class="nav">
-    <a href="#listen">اسمع</a>
-    <a href="#album">الألبوم</a>
-    <a href="#about">مين ليجي</a>
+
+<main class="page">
+  <header class="masthead">
+    <h1 class="wordmark">
+      <span class="wm-en" id="wmEn">LEGE</span>
+      <span class="wm-ar" id="wmAr">ليجي</span>
+    </h1>
+  </header>
+
+  <p class="eyebrow">اسمع ليجي</p>
+
+  <nav class="links" id="links" aria-label="منصات ليجي">
+    <a class="row" href="https://www.youtube.com/@legeyousef" target="_blank" rel="noopener">
+      <span class="row-main"><span class="row-name">YouTube</span><span class="row-sub">Lege Official</span></span>
+      <span class="row-end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+    <a class="row" href="https://play.anghami.com/artist/28180779" target="_blank" rel="noopener">
+      <span class="row-main"><span class="row-name">أنغامي</span><span class="row-sub">ستاره — الألبوم</span></span>
+      <span class="row-end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+    <div class="row is-soon">
+      <span class="row-main"><span class="row-name">Spotify</span><span class="row-sub">لسه مش نازل</span></span>
+      <span class="tag-soon">قريب</span>
+    </div>
+    <div class="row is-soon">
+      <span class="row-main"><span class="row-name">Apple Music</span><span class="row-sub">لسه مش نازل</span></span>
+      <span class="tag-soon">قريب</span>
+    </div>
   </nav>
-  <button class="icon-btn" id="shareBtnTop" aria-label="شارك الصفحة">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 16V3m0 0 4 4m-4-4L8 7"/></svg>
-  </button>
-</header>
 
-<main id="top">
-  <section class="hero section" id="hero">
-    <div class="hero-text">
-      <p class="eyebrow" data-bind="tagline">منتج · رابر · جيزة، مصر</p>
-      <h1 class="name">
-        <span class="name-en" data-bind="name_en">LEGE</span>
-        <span class="name-ar" data-bind="name_ar">ليجي</span>
-      </h1>
-      <p class="lede" data-bind="lede">بيتعمل كل حاجة من الأول للآخر: الكتابة، البيت، و الارت ورك.</p>
-      <div class="hero-actions">
-        <a class="btn primary" id="primaryCta" href="#listen">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          اسمع «ستاره»
-        </a>
-        <button class="btn ghost" id="shareBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 16V3m0 0 4 4m-4-4L8 7"/></svg>
-          شارك الصفحة
-        </button>
-      </div>
-      <p class="ep-note"><span class="badge-live">جديد</span> <span data-bind="ep_note">EP «ستاره | SETARA» — نزل ٤ ديسمبر ٢٠٢٦</span></p>
-    </div>
-
-    <div class="hero-art">
-      <figure class="cover-card" id="coverCard">
-        <img src="img/setara.webp" alt="غلاف EP ستاره | SETARA لليجي" width="1000" height="1000" id="heroCover">
-        <figcaption>
-          <span class="cap-ar">ستاره</span>
-          <span class="cap-en">SETARA · 2026</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="listen">
-    <div class="sec-head">
-      <p class="sec-num">01</p>
-      <h2 class="sec-title">اسمع ليجي</h2>
-      <p class="sec-sub">كل منصاته في مكان واحد</p>
-    </div>
-    <div class="platforms" id="platforms"></div>
-    <p class="hint" id="soonHint"></p>
-  </section>
-
-  <section class="section" id="album">
-    <div class="sec-head">
-      <p class="sec-num">02</p>
-      <h2 class="sec-title" data-bind="album_title">ستاره | SETARA</h2>
-      <p class="sec-sub" data-bind="album_line">EP · ٢٠٢٦ · ٤ تراكات</p>
-    </div>
-    <div class="album-wrap">
-      <div class="album-side">
-        <div class="album-cover"><img src="img/setara.webp" alt="غلاف ألبوم ستاره" loading="lazy"></div>
-        <p class="album-note">كله من كتابة و بيت و ارت ورك ليجي</p>
-      </div>
-      <ol class="tracks" id="tracks"></ol>
-    </div>
-    <div class="covers-strip" id="coversStrip" aria-label="كوفرات التراكات"></div>
-  </section>
-
-  <section class="section about" id="about">
-    <div class="sec-head">
-      <p class="sec-num">03</p>
-      <h2 class="sec-title">مين ليجي</h2>
-    </div>
-    <div class="about-body">
-      <p class="bio" data-bind="bio_ar">ليجي — يوسف حسين — منتج و رابر مصري من جيزة.</p>
-      <p class="bio en" data-bind="bio_en" dir="ltr">Lege is an Egyptian rapper and producer from Giza.</p>
-      <div class="facts" id="facts"></div>
-    </div>
-  </section>
-
-  <section class="section share-band" id="share">
-    <div class="share-card">
-      <div>
-        <h2 class="share-title">ابعتها لحد يحب الراب</h2>
-        <p class="share-sub" id="shareUrlText" dir="ltr">yousefheseenn.github.io/lege-official</p>
-      </div>
-      <button class="btn primary" id="shareBtn2">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 16V3m0 0 4 4m-4-4L8 7"/></svg>
-        شارك
-      </button>
-    </div>
-  </section>
+  <footer class="foot">
+    <span>© <span id="year">2026</span> LEGE</span>
+    <a href="edit.html" rel="nofollow">تعديل</a>
+  </footer>
 </main>
 
-<footer class="footer">
-  <span>© <span id="year">2026</span> LEGE · ليجي</span>
-  <span class="foot-links">
-    <a href="edit.html" rel="nofollow" class="edit-link">تعديل الصفحة</a>
-  </span>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="content.js"></script>
-<script src="app.js?v=6" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+  var FALLBACK = {
+    name_ar: "ليجي",
+    name_en: "LEGE",
+    links: [
+      { label: "YouTube", sub: "Lege Official", url: "https://www.youtube.com/@legeyousef", soon: false },
+      { label: "أنغامي", sub: "ستاره — الألبوم", url: "https://play.anghami.com/artist/28180779", soon: false },
+      { label: "Spotify", sub: "لسه مش نازل", url: "", soon: true },
+      { label: "Apple Music", sub: "لسه مش نازل", url: "", soon: true }
+    ]
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(String(u || "")) ? String(u) : "";
+  }
+
+  function render(c) {
+    if (!c) return;
+    var en = document.getElementById("wmEn");
+    var ar = document.getElementById("wmAr");
+    if (c.name_en) en.textContent = c.name_en;
+    if (c.name_ar) ar.textContent = c.name_ar;
+
+    var host = document.getElementById("links");
+    if (!host) return;
+
+    var links = (Array.isArray(c.links) ? c.links : []).filter(function (l) {
+      return l && (l.label || l.url);
+    });
+
+    host.innerHTML = links.map(function (l) {
+      var url = safeUrl(l.url);
+      var soon = !!l.soon || !url;
+      var main = '<span class="row-main"><span class="row-name">' + esc(l.label) + "</span>" +
+        (l.sub ? '<span class="row-sub">' + esc(l.sub) + "</span>" : "") + "</span>";
+      if (soon) {
+        return '<div class="row is-soon">' + main + '<span class="tag-soon">قريب</span></div>';
+      }
+      return '<a class="row" href="' + esc(url) + '" target="_blank" rel="noopener">' + main +
+        '<span class="row-end">' + ARROW + "</span></a>";
+    }).join("");
+
+    host.classList.add("settled");
+  }
+
+  function boot() {
+    render(window.DEFAULT_CONTENT || FALLBACK);
+
+    var y = document.getElementById("year");
+    if (y) y.textContent = String(new Date().getFullYear());
+
+    var api = String(window.LEGE_API || "").replace(/\/$/, "");
+    if (!api || !window.fetch) return;
+
+    fetch(api + "/content", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("no content"); return r.json(); })
+      .then(function (live) {
+        if (live && typeof live === "object" && !live.error) {
+          render(Object.assign({}, window.DEFAULT_CONTENT || FALLBACK, live));
+        }
+      })
+      .catch(function () { /* keep defaults */ });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
 </body>
 </html>

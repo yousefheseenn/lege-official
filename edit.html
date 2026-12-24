@@ -76,37 +76,28 @@ button.danger{color:var(--ink)}
 
   <form id="editor" class="hidden" autocomplete="off">
     <section class="card">
-      <h2>الهوية</h2>
+      <h2>الاسم</h2>
       <div class="row two">
-        <div><label>الاسم بالعربي</label><input data-k="name_ar"></div>
-        <div><label>الاسم بالإنجليزي</label><input data-k="name_en"></div>
+        <div><label>بالعربي</label><input data-k="name_ar"></div>
+        <div><label>بالإنجليزي</label><input data-k="name_en" dir="ltr"></div>
       </div>
-      <label>سطر تحت الاسم (منتج · رابر · جيزة)</label><input data-k="tagline">
-      <label>جملة الترحيب</label><input data-k="lede">
-      <label>سطر الألبوم في الأول</label><input data-k="ep_note">
-      <label>نبذة بالعربي</label><textarea data-k="bio_ar"></textarea>
-      <label>نبذة بالإنجليزي</label><textarea data-k="bio_en" dir="ltr"></textarea>
-      <div class="row two">
-        <div><label>عنوان الألبوم</label><input data-k="album_title"></div>
-        <div><label>سطر الألبوم</label><input data-k="album_line"></div>
-      </div>
-      <label>كلمات تحت «مين ليجي» (كل واحدة في سطر)</label><textarea data-k="facts"></textarea>
+      <p class="note">الاسم اللي فوق الصفحة. اللينكات تحت.</p>
     </section>
 
     <section class="card">
-      <h2>اللينكات</h2>
+      <h2>المنصات</h2>
       <div id="linksHost"></div>
-      <button type="button" id="addLink">+ ضيف لينك</button>
-      <p class="note">لو اللينك فاضي أو معلّم «قريب» هيظهر على الصفحة بعلامة «قريب» و مش هيتفتح.</p>
+      <button type="button" id="addLink">+ ضيف منصة</button>
+      <p class="note">كل منصة: الاسم + سطر صغير تحته + اللينك. الترتيب من فوق لتحت زي ما هو على الصفحة. لو اللينك فاضي أو معلّم «قريب» هتظهر بعلامة «قريب» و مش هتفتح.</p>
     </section>
 
-    <section class="card">
+    <section class="card" hidden>
       <h2>التراكات</h2>
       <div id="tracksHost"></div>
       <button type="button" id="addTrack">+ ضيف تراك</button>
     </section>
 
-    <section class="card">
+    <section class="card" hidden>
       <h2>الصور</h2>
       <label>غلاف الألبوم (الصورة الكبيرة اللي في الأول)</label>
       <input id="coverFile" type="file" accept="image/*">
@@ -114,7 +105,7 @@ button.danger{color:var(--ink)}
       <p class="note">أي صورة بتترفع بتتصغّر لوحدها و تتحفظ على السيرفر.</p>
     </section>
 
-    <section class="card">
+    <section class="card" hidden>
       <h2>ترتيب الأقسام</h2>
       <div id="sectionsHost"></div>
       <p class="note">طلّع/نزّل القسم أو شيله من الصفحة.</p>
