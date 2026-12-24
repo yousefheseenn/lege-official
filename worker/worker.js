@@ -35,10 +35,22 @@ export default {
   },
 };
 
+// Origins that may call this API from a browser.
+// The site is served from both GitHub Pages and Cloudflare Pages.
+const SITE_ORIGINS = [
+  "https://yousefheseenn.github.io",
+  "https://lege-official.pages.dev",
+];
+
 function corsHeaders(request, env) {
-  const allowed = env.ALLOWED_ORIGIN || "*";
-  const origin = request.headers.get("Origin") || "";
-  const allow = allowed === "*" ? "*" : (origin === allowed || origin === allowed.replace(/\/$/, "") ? origin : allowed);
+  const extra = String(env.ALLOWED_ORIGIN || "")
+    .split(",")
+    .map((s) => s.trim().replace(/\/$/, ""))
+    .filter(Boolean);
+  const allowed = SITE_ORIGINS.concat(extra.filter((o) => o !== "*"));
+  const origin = (request.headers.get("Origin") || "").replace(/\/$/, "");
+  const anyOrigin = extra.includes("*");
+  const allow = anyOrigin ? "*" : (origin && allowed.includes(origin) ? origin : SITE_ORIGINS[0]);
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
