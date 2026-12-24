@@ -6,7 +6,8 @@
 <title>ليجي | LEGE — منتج و رابر مصري</title>
 <meta name="description" content="ليجي — منتج و رابر مصري من جيزة. EP «ستاره | SETARA»: ديڤا، بضاعه، كاش، دراما. اسمع على يوتيوب و أنغامي.">
 <link rel="canonical" href="https://yousefheseenn.github.io/lege-official/">
-<meta name="theme-color" content="#05040a">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LEGE | ليجي">
@@ -27,19 +28,11 @@
 <link rel="apple-touch-icon" href="img/setara-420.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/setara.webp">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true">
-  <span class="blob b1"></span>
-  <span class="blob b2"></span>
-  <span class="blob b3"></span>
-</div>
-<div class="grain" aria-hidden="true"></div>
-
 <header class="topbar">
   <a class="brand" href="#top">
     <span class="brand-en">LEGE</span>
@@ -58,10 +51,10 @@
 <main id="top">
   <section class="hero section" id="hero">
     <div class="hero-text">
-      <p class="eyebrow"><span class="dot"></span><span data-bind="tagline">منتج · رابر · جيزة، مصر</span></p>
+      <p class="eyebrow" data-bind="tagline">منتج · رابر · جيزة، مصر</p>
       <h1 class="name">
-        <span class="name-ar" data-bind="name_ar">ليجي</span>
         <span class="name-en" data-bind="name_en">LEGE</span>
+        <span class="name-ar" data-bind="name_ar">ليجي</span>
       </h1>
       <p class="lede" data-bind="lede">بيتعمل كل حاجة من الأول للآخر: الكتابة، البيت، و الارت ورك.</p>
       <div class="hero-actions">
@@ -78,8 +71,6 @@
     </div>
 
     <div class="hero-art">
-      <div class="ring" aria-hidden="true"></div>
-      <div class="ring ring2" aria-hidden="true"></div>
       <figure class="cover-card" id="coverCard">
         <img src="img/setara.webp" alt="غلاف EP ستاره | SETARA لليجي" width="1000" height="1000" id="heroCover">
         <figcaption>
@@ -87,12 +78,12 @@
           <span class="cap-en">SETARA · 2026</span>
         </figcaption>
       </figure>
-      <div class="float-chip" aria-hidden="true">Diva · Bedaa3a · Cash · Drama</div>
     </div>
   </section>
 
   <section class="section" id="listen">
     <div class="sec-head">
+      <p class="sec-num">01</p>
       <h2 class="sec-title">اسمع ليجي</h2>
       <p class="sec-sub">كل منصاته في مكان واحد</p>
     </div>
@@ -101,14 +92,15 @@
   </section>
 
   <section class="section" id="album">
+    <div class="sec-head">
+      <p class="sec-num">02</p>
+      <h2 class="sec-title" data-bind="album_title">ستاره | SETARA</h2>
+      <p class="sec-sub" data-bind="album_line">EP · ٢٠٢٦ · ٤ تراكات</p>
+    </div>
     <div class="album-wrap">
       <div class="album-side">
         <div class="album-cover"><img src="img/setara.webp" alt="غلاف ألبوم ستاره" loading="lazy"></div>
-        <div class="album-meta">
-          <h2 class="sec-title" data-bind="album_title">ستاره | SETARA</h2>
-          <p class="album-line" data-bind="album_line">EP · ٢٠٢٦ · ٤ تراكات</p>
-          <p class="album-line muted">كله من كتابة و بيت و ارت ورك ليجي</p>
-        </div>
+        <p class="album-note">كله من كتابة و بيت و ارت ورك ليجي</p>
       </div>
       <ol class="tracks" id="tracks"></ol>
     </div>
@@ -116,8 +108,11 @@
   </section>
 
   <section class="section about" id="about">
-    <div class="about-card">
+    <div class="sec-head">
+      <p class="sec-num">03</p>
       <h2 class="sec-title">مين ليجي</h2>
+    </div>
+    <div class="about-body">
       <p class="bio" data-bind="bio_ar">ليجي — يوسف حسين — منتج و رابر مصري من جيزة.</p>
       <p class="bio en" data-bind="bio_en" dir="ltr">Lege is an Egyptian rapper and producer from Giza.</p>
       <div class="facts" id="facts"></div>
@@ -148,6 +143,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="content.js"></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* LEGE artist page — rendering, motion, share */
+/* LEGE artist page — rendering, share (quiet motion) */
 (function () {
   "use strict";
 
@@ -166,73 +166,6 @@
     }
   }
 
-  /* ---------- starfield ---------- */
-  function stars() {
-    var cv = document.getElementById("stars");
-    if (!cv) return;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var ctx = cv.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = 0, h = 0, pts = [];
-    function size() {
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = Math.floor(w * dpr); cv.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round((w * h) / 12000);
-      pts = [];
-      for (var i = 0; i < n; i++) {
-        pts.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.5 + 0.25,
-          a: Math.random() * 0.7 + 0.15,
-          s: Math.random() * 0.018 + 0.004,
-          p: Math.random() * Math.PI * 2
-        });
-      }
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        var tw = reduce ? p.a : p.a * (0.55 + 0.45 * Math.sin(t * p.s + p.p));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(" + (i % 7 === 0 ? "246,197,107," : "255,255,255,") + tw.toFixed(3) + ")";
-        ctx.fill();
-        if (!reduce) {
-          p.y -= 0.045 * p.r;
-          if (p.y < -2) { p.y = h + 2; p.x = Math.random() * w; }
-        }
-      }
-      if (!reduce) requestAnimationFrame(draw);
-    }
-    size();
-    window.addEventListener("resize", size);
-    requestAnimationFrame(draw);
-  }
-
-  /* ---------- tilt ---------- */
-  function tilt() {
-    var card = document.getElementById("coverCard");
-    if (!card || window.matchMedia("(hover: none)").matches) return;
-    var raf = null;
-    card.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        card.style.transform =
-          "perspective(900px) rotateY(" + (px * 12).toFixed(2) + "deg) rotateX(" +
-          (-py * 12).toFixed(2) + "deg) translateZ(6px)";
-      });
-    });
-    card.addEventListener("pointerleave", function () {
-      card.style.transform = "";
-    });
-  }
-
   /* ---------- reveal ---------- */
   function reveal() {
     var els = document.querySelectorAll(".section");
@@ -264,8 +197,6 @@
   }
 
   function afterRender() {
-    stars();
-    tilt();
     reveal();
     ["shareBtn", "shareBtn2", "shareBtnTop"].forEach(function (id) {
       var b = document.getElementById(id);
